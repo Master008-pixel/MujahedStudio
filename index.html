@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mujahed Studio | Digital Solutions</title>
+<title>Mujahed Studio | Apps, ERP & Websites</title>
 <meta name="description" content="Custom-built apps, catalogs, ERP and websites for small businesses. Try the live samples and connect directly.">
-<meta property="og:title" content="Mujahed Studio">
+<meta property="og:title" content="Mujahed Studio | Apps, ERP & Websites">
 <meta property="og:description" content="Apps built for your business, live in 1 to 2 weeks depending on the project. Try the live samples.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#07111f">
@@ -22,10 +22,6 @@
   --bg2:#0b1a2c;
   --surface:#102238;
   --surface2:#162d49;
-  --card-grad:linear-gradient(155deg,#173354 0%,#091626 68%,#050d18 100%);
-  --card-border:linear-gradient(135deg,rgba(159,208,255,.75),rgba(226,194,117,.65),rgba(120,186,255,.3));
-  --card-ink:#f2f6fc;
-  --card-ink2:#a8bdd6;
   --ink:#edf5ff;
   --ink2:#a7bad1;
   --line:rgba(148,181,218,.22);
@@ -37,9 +33,7 @@
   --good:#63d6ad;
   --warn:#f2c36b;
   --bad:#ff8585;
-  --glass:rgba(16,35,58,.78);
   --glass-b:rgba(168,207,246,.22);
-  --glass-hi:rgba(255,255,255,.1);
   --shadow:0 22px 48px -22px rgba(0,0,0,.78);
   --bezel1:#3a4a5e;
   --bezel2:#090e16;
@@ -56,10 +50,6 @@
   --bg2:#e1ebf7;
   --surface:#ffffff;
   --surface2:#f4f8fd;
-  --card-grad:linear-gradient(155deg,#ffffff 0%,#e6effa 72%,#dce8f7 100%);
-  --card-border:linear-gradient(135deg,#246db2,#8a6a2b,#5c9edc);
-  --card-ink:#0f233b;
-  --card-ink2:#4a6380;
   --ink:#10243c;
   --ink2:#4a6380;
   --line:rgba(36,109,178,.18);
@@ -71,9 +61,7 @@
   --good:#15803d;
   --warn:#b45309;
   --bad:#b91c1c;
-  --glass:rgba(255,255,255,.88);
   --glass-b:rgba(36,109,178,.20);
-  --glass-hi:rgba(255,255,255,.95);
   --shadow:0 20px 46px -22px rgba(20,54,91,.22);
   --bezel1:#506176;
   --bezel2:#141d29;
@@ -85,25 +73,18 @@
   --p-chip:rgba(36,109,178,.10);
   color-scheme:light;
 }
-
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{
-  margin:0;
-  width:100%;
+  margin:0;width:100%;
   background:
     radial-gradient(ellipse 65% 45% at 85% 5%,rgba(66,144,224,.14),transparent 65%),
     radial-gradient(ellipse 55% 40% at 10% 45%,rgba(120,160,210,.10),transparent 65%),
     var(--bg);
-  color:var(--ink);
-  font-family:var(--font-body);
-  font-size:16px;
-  line-height:1.6;
-  overflow-x:clip;
-  -webkit-font-smoothing:antialiased;
-  transition:background-color .28s ease,color .28s ease;
+  color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;overflow-x:clip;
+  -webkit-font-smoothing:antialiased;transition:background-color .28s ease,color .28s ease;
 }
-h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;line-height:1.06;margin:0;letter-spacing:0;text-wrap:balance}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;line-height:1.06;margin:0;text-wrap:balance}
 p{margin:0}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 a{color:inherit}
@@ -116,293 +97,46 @@ section{padding-block:clamp(52px,8vw,96px)}
 .sec-head h2{font-size:clamp(36px,5.4vw,56px)}
 .sec-head p{color:var(--ink2);font-size:16.5px}
 
-/* Intro Splash (0s -> 2s -> opens Card) */
-.intro-splash{
-  position:fixed;
-  inset:0;
-  z-index:200;
-  display:grid;
-  place-items:center;
-  padding:24px;
-  background:radial-gradient(circle at 50% 42%,rgba(44,108,176,.22),transparent 60%),var(--bg);
-  text-align:center;
-  cursor:pointer;
-  transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1),visibility .6s;
-}
-.intro-splash.done{
-  opacity:0;
-  transform:translate3d(0,-20px,0) scale(1.03);
-  visibility:hidden;
-  pointer-events:none;
-}
-.intro-inner{
-  display:grid;
-  justify-items:center;
-  gap:10px;
-}
-.intro-kicker{
-  font-size:11.5px;
-  font-weight:700;
-  letter-spacing:.28em;
-  text-transform:uppercase;
-  color:var(--gold);
-  opacity:0;
-  animation:rise3d .65s .1s cubic-bezier(.22,1,.36,1) forwards;
-}
-.intro-name{
-  font-family:var(--font-display);
-  font-size:clamp(42px,11vw,78px);
-  font-weight:700;
-  line-height:1;
-  letter-spacing:-.01em;
-  color:var(--ink);
-  opacity:0;
-  animation:rise3d .8s .22s cubic-bezier(.22,1,.36,1) forwards;
-}
-.intro-line{
-  width:0;
-  height:2px;
-  border-radius:2px;
-  background:linear-gradient(90deg,transparent,var(--accent),var(--gold),transparent);
-  animation:introBar 1.5s .35s cubic-bezier(.22,1,.36,1) forwards;
-}
-.intro-skip{
-  margin-top:16px;
-  font-size:12px;
-  color:var(--ink2);
-  opacity:0;
-  animation:fadeIn .5s .7s forwards;
-}
-@keyframes rise3d{
-  from{opacity:0;transform:perspective(700px) translate3d(0,24px,0) rotateX(12deg)}
-  to{opacity:1;transform:perspective(700px) translate3d(0,0,0) rotateX(0)}
-}
-@keyframes introBar{
-  from{width:0;opacity:.3}
-  to{width:min(220px,60vw);opacity:1}
-}
-@keyframes fadeIn{to{opacity:.75}}
-
-/* Header (Name Only, No MS Logo) */
+/* Sticky Header (Name Only, No Logo, Card + Contact Links) */
 header.top{
-  position:sticky;
-  top:0;
-  z-index:50;
-  background:color-mix(in srgb,var(--bg) 82%,transparent);
-  backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--bg) 84%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
 }
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
-.logo{
-  font-family:var(--font-display);
-  font-weight:700;
-  font-size:clamp(22px,5vw,27px);
-  text-decoration:none;
-  letter-spacing:-.01em;
-  white-space:nowrap;
-  color:var(--ink);
-}
+.logo{font-family:var(--font-display);font-weight:700;font-size:clamp(22px,5vw,27px);text-decoration:none;letter-spacing:-.01em;white-space:nowrap;color:var(--ink)}
 nav.links{display:flex;align-items:center;gap:4px}
 nav.links a{padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:500;font-size:14.5px;color:var(--ink2);transition:background .2s,color .2s}
 nav.links a:hover{background:var(--surface);color:var(--ink)}
 .hdr-actions{display:flex;align-items:center;gap:8px;flex:none}
 .card-btn{
-  display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;
   border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));
-  color:var(--accent);font-weight:600;font-size:13.5px;text-decoration:none;white-space:nowrap;
+  color:var(--accent);font-weight:600;font-size:13px;text-decoration:none;white-space:nowrap;
   transition:background .2s,color .2s,transform .2s;
 }
 .card-btn:hover{background:var(--accent);color:var(--accent-ink);transform:translate3d(0,-1px,0)}
-.theme-btn{
-  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
-  background:var(--surface);border:1px solid var(--line);color:var(--ink);
-  transition:transform .28s ease,background .2s;
+.contact-pill{
+  display:inline-flex;align-items:center;padding:7px 13px;border-radius:999px;
+  background:var(--accent-grad);color:var(--accent-ink);font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;
 }
+.theme-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--ink);transition:transform .28s ease}
 .theme-btn:hover{transform:rotate(20deg)}
 .theme-btn .moon{display:none}
 :root[data-theme="light"] .theme-btn .sun{display:none}
 :root[data-theme="light"] .theme-btn .moon{display:block}
 @media (max-width:740px){nav.links{display:none}}
-@media (max-width:400px){.cb-w{display:none}.card-btn{padding:7px 11px;font-size:13px}}
+@media (max-width:440px){.cb-w{display:none}.card-btn,.contact-pill{padding:7px 10px;font-size:12.5px}}
 
-/* Opening Card Stage (Scrolls seamlessly into website details) */
-.card-stage{
-  position:relative;
-  min-height:calc(100svh - 62px);
-  display:grid;
-  place-items:center;
-  padding:clamp(24px,5vw,48px) 0 clamp(32px,5vw,52px);
-  overflow:hidden;
-}
-.cv-card{
-  width:min(100%,430px);
-  display:grid;
-  grid-template-columns:minmax(0,1fr);
-  gap:18px;
-  margin-inline:auto;
-}
-.cv-shell{
-  position:relative;
-  perspective:1000px;
-  opacity:0;
-  transform:perspective(1000px) translate3d(0,32px,0) rotateX(12deg) scale(.95);
-  transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1);
-}
-body.card-open .cv-shell{
-  opacity:1;
-  transform:perspective(1000px) translate3d(0,0,0) rotateX(0deg) scale(1);
-}
-.cv-depth{
-  position:absolute;
-  inset:0;
-  transform:translate3d(8px,10px,0);
-  background:color-mix(in srgb,var(--accent) 18%,transparent);
-  border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);
-  clip-path:polygon(28px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 28px),calc(100% - 28px) 100%,10px 100%,0 calc(100% - 10px),0 28px);
-  pointer-events:none;
-  transition:transform .35s ease;
-}
-.cv-frame{
-  position:relative;
-  padding:1.8px;
-  background:var(--card-border);
-  clip-path:polygon(28px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 28px),calc(100% - 28px) 100%,10px 100%,0 calc(100% - 10px),0 28px);
-  filter:drop-shadow(0 22px 32px rgba(0,0,0,.38));
-  transform-style:preserve-3d;
-  transition:transform .25s ease-out;
-  will-change:transform;
-}
-.cv-face{
-  position:relative;
-  padding:clamp(30px,6vw,40px) clamp(20px,5vw,28px);
-  background:var(--card-grad);
-  clip-path:polygon(27px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 27px),calc(100% - 27px) 100%,9px 100%,0 calc(100% - 9px),0 27px);
-  text-align:center;
-  display:grid;
-  justify-items:center;
-  gap:8px;
-  overflow:hidden;
-}
-.cv-face::before{
-  content:"";
-  position:absolute;
-  top:10px;right:10px;
-  width:24px;height:24px;
-  border-top:1.5px solid color-mix(in srgb,var(--gold) 55%,transparent);
-  border-right:1.5px solid color-mix(in srgb,var(--gold) 55%,transparent);
-  pointer-events:none;
-}
-.cv-face::after{
-  content:"";
-  position:absolute;
-  bottom:10px;left:10px;
-  width:24px;height:24px;
-  border-bottom:1.5px solid color-mix(in srgb,var(--gold) 55%,transparent);
-  border-left:1.5px solid color-mix(in srgb,var(--gold) 55%,transparent);
-  pointer-events:none;
-}
-.cv-badge{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:.22em;
-  text-transform:uppercase;
-  color:var(--gold);
-}
-.cv-face h1{
-  font-family:var(--font-display);
-  font-size:clamp(38px,10.5vw,50px);
-  font-weight:700;
-  line-height:.98;
-  color:var(--card-ink);
-  letter-spacing:.01em;
-}
-.cv-role{
-  font-size:11.5px;
-  letter-spacing:.24em;
-  text-transform:uppercase;
-  font-weight:700;
-  color:var(--teal);
-  margin-top:2px;
-}
-.cv-rule{
-  width:76px;height:1.5px;
-  background:linear-gradient(90deg,transparent,var(--gold),transparent);
-  margin:8px 0 4px;
-}
-.cv-tag{
-  max-width:34ch;
-  color:var(--card-ink2);
-  font-size:14px;
-  line-height:1.55;
-}
-.cv-open{
-  display:inline-flex;align-items:center;gap:8px;margin-top:8px;
-  padding:6px 14px;border-radius:999px;
-  background:color-mix(in srgb,var(--accent) 12%,transparent);
-  border:1px solid color-mix(in srgb,var(--accent) 26%,transparent);
-  font-size:12.5px;font-weight:600;color:var(--card-ink);
-}
-.cv-open i{position:relative;width:8px;height:8px;border-radius:50%;background:var(--good)}
-.cv-open i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--good);animation:ping 1.8s ease-out infinite}
-
-.cv-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.cv-act{display:grid;justify-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--ink2);text-decoration:none;transition:color .2s}
-.cv-aic{
-  width:52px;height:52px;
-  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
-  display:grid;place-items:center;
-  background:var(--surface);
-  border:1px solid var(--glass-b);
-  color:var(--accent);
-  transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s;
-}
-.cv-act:hover{color:var(--ink)}
-.cv-act:hover .cv-aic{transform:translate3d(0,-4px,0);background:var(--surface2)}
-
-.cv-what{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
-.cv-what button{
-  padding:6px 12px;border-radius:999px;
-  border:1px solid var(--glass-b);
-  background:var(--surface);
-  font-size:12px;font-weight:600;color:var(--ink2);
-  transition:transform .2s,border-color .2s,background .2s,color .2s;
-}
-.cv-what button:hover{transform:translate3d(0,-2px,0);border-color:var(--accent);color:var(--ink)}
-.cv-what button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-
-.cv-cta{
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  padding:15px 20px;border-radius:16px;
-  background:var(--accent-grad);color:var(--accent-ink);
-  font-weight:700;font-size:15.5px;text-decoration:none;
-  box-shadow:0 12px 26px -12px rgba(52,127,194,.65);
-  transition:transform .2s,box-shadow .2s;
-  text-align:center;
-}
-.cv-cta:hover{transform:translate3d(0,-2px,0);box-shadow:0 16px 30px -12px rgba(52,127,194,.8)}
-.cv-scroll-cue{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:12px 18px;border-radius:14px;
-  border:1px solid var(--line);background:var(--surface);
-  color:var(--ink);font-weight:600;font-size:14.5px;text-decoration:none;
-  transition:transform .2s,border-color .2s;
-}
-.cv-scroll-cue:hover{transform:translate3d(0,2px,0);border-color:var(--accent)}
-.cv-scroll-cue .ic{animation:bob 1.8s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,4px,0)}}
-
-/* Details Hero Section */
-.hero{position:relative;padding-block:clamp(40px,6vw,80px);overflow:hidden;border-top:1px solid var(--line)}
+/* Hero */
+.hero{position:relative;padding-block:clamp(40px,6vw,84px);overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center}
-.hero h2{font-size:clamp(40px,6.4vw,74px);margin-block:14px 18px}
-.hero h2 em{font-style:italic;color:var(--accent)}
+.hero h1{font-size:clamp(42px,6.8vw,78px);margin-block:14px 18px}
+.hero h1 em{font-style:italic;color:var(--accent)}
 .hero .sub{font-size:clamp(15.5px,2vw,18px);color:var(--ink2);max-width:520px}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:14px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:14px;font-weight:600;text-decoration:none;transition:transform .2s,border-color .2s}
 .btn.primary{background:var(--accent-grad);color:var(--accent-ink);box-shadow:0 10px 22px -10px rgba(52,127,194,.6)}
 .btn.primary:hover{transform:translate3d(0,-2px,0)}
 .btn.ghost{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
@@ -435,7 +169,7 @@ body.card-open .cv-shell{
 .track span{display:inline-flex;align-items:center;gap:20px;padding-right:20px;font-family:var(--font-display);font-weight:600;font-size:20px;color:var(--ink2);white-space:nowrap}
 .track span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
 
-/* Brand customizer bar & Demos */
+/* Brand bar & Live Samples */
 .brandbox{padding:22px;border-radius:22px;background:var(--surface);border:1px solid var(--glass-b);box-shadow:var(--shadow);display:grid;gap:16px}
 .brandbox.bar{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.3fr);align-items:end;gap:18px 28px}
 .bb-title{display:grid;gap:6px}
@@ -473,7 +207,7 @@ body.card-open .cv-shell{
 .feats .ic{color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent);border-radius:50%;padding:3px;margin-top:2px;width:22px;height:22px}
 @media (max-width:900px){.demo{grid-template-columns:minmax(0,1fr);grid-template-areas:"tabs" "phone" "info"}.demo-phone{position:static;max-width:340px}}
 
-/* Phone Mockup */
+/* Phone */
 .phone{width:min(100%,320px);aspect-ratio:320/650;border-radius:44px;padding:10px;background:linear-gradient(145deg,var(--bezel1),var(--bezel2));box-shadow:var(--shadow),inset 0 0 0 1px rgba(255,255,255,.12);position:relative;margin-inline:auto;--font-display:var(--font-body);--brand:#D9480F;--brand-text:color-mix(in srgb,var(--brand) 75%,var(--p-ink));--brand-soft:color-mix(in srgb,var(--brand) 14%,var(--p-surface))}
 .screen{position:relative;height:100%;border-radius:34px;overflow:hidden;background:var(--p-bg);color:var(--p-ink);display:flex;flex-direction:column;font-size:14px;line-height:1.45;border:1px solid var(--p-line)}
 .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:20px;background:var(--bezel2);z-index:5}
@@ -615,20 +349,16 @@ body.card-open .cv-shell{
 .step p{color:var(--ink2);font-size:15px}
 @media (max-width:800px){.steps{grid-template-columns:1fr}}
 
-/* Plans & Interactive Service Selection */
+/* Plans */
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;align-items:stretch}
 .plan{
   padding:26px;border-radius:24px;background:var(--surface);border:1.5px solid var(--glass-b);
   box-shadow:var(--shadow);display:grid;gap:16px;align-content:start;position:relative;
-  transition:transform .28s ease,border-color .25s ease,box-shadow .25s ease;
-  cursor:pointer;
+  transition:transform .28s ease,border-color .25s ease,box-shadow .25s ease;cursor:pointer;
 }
 .plan:hover{transform:translate3d(0,-6px,0);border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
 .plan.pop{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
-.plan.selected{
-  border-color:var(--accent);
-  box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent),var(--shadow);
-}
+.plan.selected{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent),var(--shadow)}
 .tag{position:absolute;top:-12px;right:20px;background:var(--accent-grad);color:var(--accent-ink);font-size:11.5px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:.04em}
 .plan h3{font-size:29px}
 .quote{font-family:var(--font-display);font-weight:600;font-size:24px;line-height:1.2;color:var(--teal)}
@@ -639,80 +369,38 @@ body.card-open .cv-shell{
 .fine{margin-top:24px;display:flex;gap:12px;align-items:center;padding:15px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--glass-b);color:var(--ink2);font-size:14.5px}
 .fine .ic{color:var(--teal)}
 
-/* Bottom CTA & Strict Mobile-Safe Email Box */
+/* Contact CTA (NO message preview shown on page; clean wrapped email) */
 .cta-card{
-  border-radius:28px;
-  padding:clamp(22px,5vw,56px);
-  background:var(--surface);
-  border:1px solid var(--glass-b);
-  box-shadow:var(--shadow);
-  display:grid;
-  gap:20px;
-  width:100%;
-  min-width:0;
-  overflow:hidden;
+  border-radius:28px;padding:clamp(22px,5vw,56px);background:var(--surface);border:1px solid var(--glass-b);
+  box-shadow:var(--shadow);display:grid;gap:20px;width:100%;min-width:0;overflow:hidden;
 }
 .cta-card>*{min-width:0;max-width:100%}
 .cta-card h2{font-size:clamp(34px,5.4vw,58px);max-width:680px;overflow-wrap:break-word}
 .cta-card p{max-width:560px;color:var(--ink2);font-size:16px;overflow-wrap:break-word}
 .svc-picker{display:flex;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%}
-.svc-pill{
-  padding:7px 13px;border-radius:999px;
-  border:1px solid var(--line);background:var(--bg2);
-  font-size:12.5px;font-weight:600;color:var(--ink2);
-  transition:background .2s,color .2s,border-color .2s;
-}
+.svc-pill{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font-size:12.5px;font-weight:600;color:var(--ink2);transition:background .2s,color .2s,border-color .2s}
 .svc-pill.on{background:var(--accent-grad);color:var(--accent-ink);border-color:transparent}
-.msg-preview{
-  padding:12px 14px;border-radius:14px;
-  background:var(--bg2);border:1px solid var(--line);
-  font-size:13px;color:var(--ink);
-  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
-  max-width:100%;
-}
-.msg-preview small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
-.contacts{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
-  gap:12px;
-  width:100%;
-  min-width:0;
-}
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;width:100%;min-width:0}
 .contact{
-  display:flex;align-items:center;gap:12px;
-  padding:14px 16px;border-radius:16px;
-  background:var(--bg2);border:1px solid var(--glass-b);
-  text-decoration:none;color:inherit;
-  width:100%;min-width:0;max-width:100%;overflow:hidden;
+  display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--bg2);
+  border:1px solid var(--glass-b);text-decoration:none;color:inherit;width:100%;min-width:0;max-width:100%;overflow:hidden;
   transition:transform .2s,border-color .2s;
 }
 .contact:hover{transform:translate3d(0,-3px,0);border-color:var(--accent)}
 .contact small{display:block;color:var(--ink2);font-size:12px}
 .contact>div{min-width:0;flex:1}
-.contact b{
-  display:block;
-  user-select:all;
-  white-space:normal;
-  overflow-wrap:anywhere;
-  word-break:break-word;
-  font-size:clamp(13px,3.6vw,15.5px);
-  line-height:1.35;
-}
+.contact b{display:block;user-select:all;white-space:normal;overflow-wrap:anywhere;word-break:break-word;font-size:clamp(13px,3.6vw,15.5px);line-height:1.35}
 footer{padding-block:28px 44px;text-align:center;color:var(--ink2);font-size:14px}
 footer a{color:var(--accent);text-decoration:none;font-weight:600}
 
-/* Hardware-Accelerated 3D Scroll / Slide Effects (Zero Lag) */
+/* Hardware-Accelerated 3D Scroll / Slide Effects */
 .rv{will-change:transform,opacity}
 .rv-pre{opacity:0;transform:perspective(900px) translate3d(0,32px,0) rotateX(8deg) scale(.97)}
 .rv-pre[data-rv="left"]{transform:perspective(900px) translate3d(-28px,18px,0) rotateY(7deg) scale(.97)}
 .rv-pre[data-rv="right"]{transform:perspective(900px) translate3d(28px,18px,0) rotateY(-7deg) scale(.97)}
-.rv-pre.rv-in{
-  opacity:1;
-  transform:perspective(900px) translate3d(0,0,0) rotateX(0deg) rotateY(0deg) scale(1);
-  transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .72s cubic-bezier(.22,1,.36,1);
-  transition-delay:var(--rd,0ms);
-}
+.rv-pre.rv-in{opacity:1;transform:perspective(900px) translate3d(0,0,0) rotateX(0deg) rotateY(0deg) scale(1);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .72s cubic-bezier(.22,1,.36,1);transition-delay:var(--rd,0ms)}
 
+@keyframes rise3d{from{opacity:0;transform:perspective(700px) translate3d(0,22px,0) rotateX(12deg)}to{opacity:1;transform:perspective(700px) translate3d(0,0,0) rotateX(0)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-10px,0)}}
 @keyframes marq{to{transform:translate3d(-50%,0,0)}}
@@ -720,91 +408,40 @@ footer a{color:var(--accent);text-decoration:none;font-weight:600}
 @keyframes bump{50%{transform:scale(1.14)}}
 @keyframes sheet{from{transform:translate3d(0,100%,0)}}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
-@keyframes ping{0%{transform:scale(1);opacity:.75}100%{transform:scale(2.6);opacity:0}}
 .skel{height:10px;border-radius:6px;background:var(--p-chip)}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .intro-splash{display:none!important}
 }
 </style>
 </head>
 <body>
 
-<div class="intro-splash" id="introSplash" aria-label="Mujahed Studio intro">
-  <div class="intro-inner">
-    <span class="intro-kicker">Digital Solutions</span>
-    <div class="intro-name">Mujahed Studio</div>
-    <div class="intro-line"></div>
-    <span class="intro-skip">Opening your card · tap to continue</span>
-  </div>
-</div>
-
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#card">Mujahed Studio</a>
+    <a class="logo" href="website.html">Mujahed Studio</a>
     <nav class="links" aria-label="Sections">
-      <a href="#card">Card</a><a href="#samples">Samples</a><a href="#how">How it works</a><a href="#plans">Services</a><a href="#contact">Contact</a>
+      <a href="#samples">Samples</a><a href="#how">How it works</a><a href="#plans">Services</a><a href="#contact">Contact</a>
     </nav>
     <div class="hdr-actions">
-      <a class="card-btn" href="#card"><span id="icCardBtn"></span><span><span class="cb-w">Digital </span>Card</span></a>
+      <a class="card-btn" href="index.html"><span id="icCardBtn"></span><span><span class="cb-w">Digital </span>Card</span></a>
+      <a class="contact-pill" href="#contact">Contact</a>
       <button class="theme-btn" id="themeBtn" aria-label="Switch theme"><span class="sun" id="icSun"></span><span class="moon" id="icMoon"></span></button>
     </div>
   </div>
 </header>
 
-<section class="card-stage" id="card" aria-label="Mujahed Studio Digital Card">
-  <div class="wrap">
-    <div class="cv-card">
-      <div class="cv-shell" id="cvShell">
-        <div class="cv-depth"></div>
-        <div class="cv-frame" id="cvFrame">
-          <div class="cv-face">
-            <span class="cv-badge">Official Studio Card</span>
-            <h1>Mujahed Studio</h1>
-            <div class="cv-role">Apps · ERP · Websites</div>
-            <div class="cv-rule"></div>
-            <p class="cv-tag">Custom business apps, catalogs, ERP and websites—built around your work and live in 1 to 2 weeks.</p>
-            <span class="cv-open"><i></i>Open for new projects</span>
-          </div>
-        </div>
-      </div>
-
-      <nav class="cv-acts" aria-label="Quick actions">
-        <a class="cv-act" href="tel:+918555939545"><span class="cv-aic" id="cvI1"></span>Call</a>
-        <a class="cv-act" id="cardWaIcon" href="https://wa.me/918555939545" target="_blank" rel="noopener"><span class="cv-aic" id="cvI2"></span>WhatsApp</a>
-        <a class="cv-act" id="cardMailIcon" href="mailto:mohammedmujahed008@gmail.com"><span class="cv-aic" id="cvI3"></span>Email</a>
-        <a class="cv-act" href="#samples"><span class="cv-aic" id="cvI4"></span>Samples</a>
-      </nav>
-
-      <div class="cv-what" id="cardPills" aria-label="Select a service to enquire">
-        <button type="button" data-svc="Digital Menu">Digital menu</button>
-        <button type="button" data-svc="Appointment Booking">Booking</button>
-        <button type="button" data-svc="GST Billing">Billing</button>
-        <button type="button" data-svc="Fee Tracker">Fee tracker</button>
-        <button type="button" data-svc="Digital Card">Visiting card</button>
-        <button type="button" data-svc="Custom App">Custom apps</button>
-        <button type="button" data-svc="Custom Catalog">Custom catalog</button>
-        <button type="button" data-svc="Custom ERP">Custom ERP</button>
-        <button type="button" data-svc="Business Website">Websites</button>
-      </div>
-
-      <a class="cv-cta" id="cardWaBtn" href="https://wa.me/918555939545" target="_blank" rel="noopener"><span id="cvI5"></span><span>Chat on WhatsApp</span></a>
-      <a class="cv-scroll-cue" href="#details"><span>Scroll for live demos & details</span><span id="cvI8"></span></a>
-    </div>
-  </div>
-</section>
-
-<main id="details">
+<main id="top">
 <div class="hero">
   <div class="wrap hero-grid">
     <div class="rv" data-rv="left">
       <span class="eyebrow" id="heroEyebrow"></span>
-      <h2>An app for your business, live in <em>1 to 2 weeks</em>.</h2>
+      <h1>An app for your business, live in <em>1 to 2 weeks</em>.</h1>
       <p class="sub">Digital menu, booking, billing, fee tracker and visiting card. Your name, your colors, your workflow. Try every working sample below right inside the phone.</p>
       <div class="cta-row">
         <a class="btn primary" href="#samples">Try live samples <span id="icArrow1"></span></a>
         <a class="btn ghost" id="heroWaBtn" href="https://wa.me/918555939545" target="_blank" rel="noopener">Start on WhatsApp</a>
+        <a class="btn ghost" href="index.html">Open Digital Card</a>
       </div>
       <div class="perks" id="perks"></div>
     </div>
@@ -885,7 +522,7 @@ footer a{color:var(--accent);text-decoration:none;font-weight:600}
 
 <section id="plans">
   <div class="wrap">
-    <div class="sec-head rv"><span class="eyebrow" id="ebD"></span><h2>What we build for you</h2><p>Tap any option below to pre-fill your exact enquiry message for WhatsApp.</p></div>
+    <div class="sec-head rv"><span class="eyebrow" id="ebD"></span><h2>What we build for you</h2><p>Select any option below and send your enquiry directly on WhatsApp.</p></div>
     <div class="plans">
       <div class="plan rv" data-rv="left" data-svc="Digital Card" style="--rd:0ms">
         <h3>Digital Card</h3>
@@ -934,18 +571,20 @@ footer a{color:var(--accent);text-decoration:none;font-weight:600}
     <div class="cta-card rv">
       <span class="eyebrow" id="ebContact"></span>
       <h2>Ready to build yours?</h2>
-      <p>You have seen the live samples above. Choose the solution you want below and send your exact requirement directly on WhatsApp or Email.</p>
+      <p>Choose the solution you want below and message us directly—your selected service is sent straight to our WhatsApp.</p>
       <div class="svc-picker" id="contactPicker" aria-label="Selected service"></div>
-      <div class="msg-preview" id="msgPreview"><small>Message ready for WhatsApp</small><span id="msgPreviewText"></span></div>
       <div class="contacts">
-        <a class="contact" id="contactWaBtn" href="https://wa.me/918555939545" target="_blank" rel="noopener"><span id="icWa"></span><div><small id="contactWaSub">Send on WhatsApp</small><b id="contactWaLabel">+91 85559 39545</b></div></a>
+        <a class="contact" id="contactWaBtn" href="https://wa.me/918555939545" target="_blank" rel="noopener"><span id="icWa"></span><div><small id="contactWaSub">Send on WhatsApp</small><b>+91 85559 39545</b></div></a>
         <a class="contact" id="contactMailBtn" href="mailto:mohammedmujahed008@gmail.com"><span id="icPin"></span><div><small>Email</small><b>mohammedmujahed008@gmail.com</b></div></a>
+      </div>
+      <div class="cta-row" style="margin-top:4px">
+        <a class="btn ghost" href="index.html">Open Digital Card</a>
       </div>
     </div>
   </div>
 </section>
 </main>
-<footer><div class="wrap">Mujahed Studio · Apps, ERP and websites for your business · <a href="#card">Back to card</a></div></footer>
+<footer><div class="wrap">Mujahed Studio · Apps, ERP and websites for your business · <a href="index.html">Digital Card</a> · <a href="#contact">Contact</a></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -969,7 +608,6 @@ const ICONS={
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
   moon:'<path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/>',
   arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
-  down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
   sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
   scissors:'<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5L20 17M8 16.5L20 7"/>',
   bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/>',
@@ -989,11 +627,9 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&','<':'<','>':'>','"':'"'}[c
 const OWNER='918555939545';
 const OWNER_EMAIL='mohammedmujahed008@gmail.com';
 const wa=t=>'https://wa.me/'+OWNER+'?text='+encodeURIComponent(t);
-const DEMO_NOTE='Demo: this opens WhatsApp with the message ready so you can see how an owner receives it.';
+const DEMO_NOTE='Demo: this opens WhatsApp with the sample order ready.';
 
-/* Static icons & text */
-put('icCardBtn',I('card',17));put('icSun',I('sun',19));put('icMoon',I('moon',19));
-put('cvI1',I('phone',21));put('cvI2',I('wa',21));put('cvI3',I('mail',21));put('cvI4',I('globe',21));put('cvI5',I('wa',20));put('cvI8',I('down',18,2.2));
+put('icCardBtn',I('card',16));put('icSun',I('sun',19));put('icMoon',I('moon',19));
 put('icArrow1',I('arrow',18,2.2));put('heroEyebrow',I('sparkle',15)+'Custom-built apps for small businesses');
 put('perks',[['qr','Opens from a link or QR'],['wa','Orders straight to WhatsApp'],['globe','Works in Hindi and English']].map(([i,t])=>`<span>${I(i,17)}${t}</span>`).join(''));
 put('cf1i',I('utensils',18));put('cf2i',I('calendar',18));put('cf3i',I('users',18));
@@ -1009,7 +645,7 @@ put('p5',list(['Product catalog with photos and prices','Categories, search and 
 put('p6',list(['Fast, mobile-friendly pages','Your brand, colors and details','Call and WhatsApp buttons','Ready for Google search']));
 put('track',[0,1].map(()=>['Restaurants','Salons','Gyms','Grocery stores','Clinics','Coaching centres','Medical stores','Bakeries','Yoga classes','Tiffin services','Boutiques','Parlours'].map(t=>`<span>${t}</span>`).join('')).join(''));
 
-/* Theme Toggle (Unified Dark & Light Mode) */
+/* Unified Dark & Light Mode Sync */
 (function(){
   const r=document.documentElement;
   try{
@@ -1023,56 +659,19 @@ put('track',[0,1].map(()=>['Restaurants','Salons','Gyms','Grocery stores','Clini
   });
 })();
 
-/* Intro Splash -> 2 seconds -> Open Card -> Scrollable details */
-(function(){
-  const splash=document.getElementById('introSplash');
-  const finish=()=>{
-    if(!splash||splash.classList.contains('done'))return;
-    splash.classList.add('done');
-    document.body.classList.add('card-open');
-  };
-  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    document.body.classList.add('card-open');
-    if(splash)splash.classList.add('done');
-    return;
-  }
-  const timer=setTimeout(finish,2000);
-  if(splash){
-    splash.addEventListener('click',()=>{clearTimeout(timer);finish();});
-  }
-})();
-
-/* Lightweight 3D Card Tilt (GPU-only transform on desktop pointer) */
-(function(){
-  const shell=document.getElementById('cvShell'),frame=document.getElementById('cvFrame');
-  if(!shell||!frame||!window.matchMedia('(hover: hover)').matches)return;
-  let raf=0;
-  shell.addEventListener('mousemove',e=>{
-    const rect=shell.getBoundingClientRect();
-    const x=((e.clientX-rect.left)/rect.width-.5)*10;
-    const y=((e.clientY-rect.top)/rect.height-.5)*-10;
-    cancelAnimationFrame(raf);
-    raf=requestAnimationFrame(()=>{frame.style.transform=`rotateX(${y.toFixed(2)}deg) rotateY(${x.toFixed(2)}deg)`;});
-  });
-  shell.addEventListener('mouseleave',()=>{
-    cancelAnimationFrame(raf);
-    frame.style.transform='rotateX(0deg) rotateY(0deg)';
-  });
-})();
-
-/* Dynamic Service Selection & Custom WhatsApp Message Routing */
+/* Dynamic Service Selection & Direct WhatsApp Routing (No page preview box) */
 const SERVICES=[
-  {id:'Digital Menu',label:'Digital Menu',msg:'Hi Mujahed, I want a QR Digital Menu with WhatsApp Orders for my business. Please share timeline and pricing.'},
-  {id:'Appointment Booking',label:'Booking',msg:'Hi Mujahed, I want an Appointment Booking app for my business. Please share timeline and pricing.'},
-  {id:'GST Billing',label:'Billing',msg:'Hi Mujahed, I want a GST Billing & PDF Invoice app for my store. Please share timeline and pricing.'},
-  {id:'Fee Tracker',label:'Fee Tracker',msg:'Hi Mujahed, I want a Fee & Membership Tracker app for my business. Please share timeline and pricing.'},
-  {id:'Digital Card',label:'Digital Card',msg:'Hi Mujahed, I want a custom Digital Visiting Card with QR code for my business. Please share details.'},
-  {id:'Menu or Booking',label:'Menu or Booking',msg:'Hi Mujahed, I selected Menu or Booking and would like to get it built for my business. Please share details.'},
-  {id:'Billing or Fee Tracker',label:'Billing / Fees',msg:'Hi Mujahed, I selected Billing or Fee Tracker and would like to get it built for my business. Please share details.'},
-  {id:'Custom App',label:'Custom App',msg:'Hi Mujahed, I need a Custom App built around my business workflow. Let us discuss the requirements.'},
-  {id:'Custom App or ERP',label:'Custom App / ERP',msg:'Hi Mujahed, I selected Custom App or ERP and want to discuss a custom system for my business.'},
-  {id:'Custom Catalog',label:'Custom Catalog',msg:'Hi Mujahed, I selected Custom Catalog and want a product catalog with WhatsApp orders/enquiries.'},
-  {id:'Business Website',label:'Website',msg:'Hi Mujahed, I selected Business Website and want a fast, mobile-friendly site for my brand.'}
+  {id:'Digital Menu',msg:'Hi Mujahed, I want a QR Digital Menu with WhatsApp Orders for my business. Please share timeline and pricing.'},
+  {id:'Appointment Booking',msg:'Hi Mujahed, I want an Appointment Booking app for my business. Please share timeline and pricing.'},
+  {id:'GST Billing',msg:'Hi Mujahed, I want a GST Billing & PDF Invoice app for my store. Please share timeline and pricing.'},
+  {id:'Fee Tracker',msg:'Hi Mujahed, I want a Fee & Membership Tracker app for my business. Please share timeline and pricing.'},
+  {id:'Digital Card',msg:'Hi Mujahed, I want a custom Digital Visiting Card with QR code for my business. Please share details.'},
+  {id:'Menu or Booking',msg:'Hi Mujahed, I selected Menu or Booking and would like to get it built for my business. Please share details.'},
+  {id:'Billing or Fee Tracker',msg:'Hi Mujahed, I selected Billing or Fee Tracker and would like to get it built for my business. Please share details.'},
+  {id:'Custom App',msg:'Hi Mujahed, I need a Custom App built around my business workflow. Let us discuss the requirements.'},
+  {id:'Custom App or ERP',msg:'Hi Mujahed, I selected Custom App or ERP and want to discuss a custom system for my business.'},
+  {id:'Custom Catalog',msg:'Hi Mujahed, I selected Custom Catalog and want a product catalog with WhatsApp orders and enquiries.'},
+  {id:'Business Website',msg:'Hi Mujahed, I selected Business Website and want a fast, mobile-friendly site for my brand.'}
 ];
 const PICKER_LIST=['Digital Card','Menu or Booking','Billing or Fee Tracker','Custom App or ERP','Custom Catalog','Business Website'];
 let selectedSvc='Menu or Booking';
@@ -1081,9 +680,7 @@ let selectedBizNote='';
 function buildServiceMsg(svcName){
   const found=SERVICES.find(s=>s.id===svcName);
   let base=found?found.msg:`Hi Mujahed, I am interested in ${svcName} for my business. Please share details.`;
-  if(selectedBizNote){
-    base+=`\nBusiness name tried in demo: ${selectedBizNote}`;
-  }
+  if(selectedBizNote)base+=`\nBusiness name tried in demo: ${selectedBizNote}`;
   return base;
 }
 
@@ -1093,71 +690,36 @@ function selectService(svcName,opts={}){
   const waHref=wa(msg);
   const mailHref=`mailto:${OWNER_EMAIL}?subject=${encodeURIComponent('Enquiry: '+svcName+' - Mujahed Studio')}&body=${encodeURIComponent(msg)}`;
 
-  // Sync Digital Card pills & CTA
-  document.querySelectorAll('#cardPills button').forEach(btn=>{
-    btn.classList.toggle('on',btn.dataset.svc===svcName);
-  });
-  const cardBtn=$('#cardWaBtn'),cardIcon=$('#cardWaIcon'),cardMail=$('#cardMailIcon');
-  if(cardBtn){
-    cardBtn.href=waHref;
-    cardBtn.querySelector('span:last-child').textContent=`Chat about ${svcName} on WhatsApp`;
-  }
-  if(cardIcon)cardIcon.href=waHref;
-  if(cardMail)cardMail.href=mailHref;
-
-  // Sync Hero button
   const heroWa=$('#heroWaBtn');
-  if(heroWa){
-    heroWa.href=waHref;
-    heroWa.textContent=`Enquire: ${svcName}`;
-  }
+  if(heroWa){heroWa.href=waHref;heroWa.textContent=`Enquire: ${svcName}`;}
 
-  // Sync Plans cards highlight
-  document.querySelectorAll('.plan[data-svc]').forEach(card=>{
-    card.classList.toggle('selected',card.dataset.svc===svcName);
-  });
+  document.querySelectorAll('.plan[data-svc]').forEach(card=>card.classList.toggle('selected',card.dataset.svc===svcName));
 
-  // Sync Contact picker pills, preview, WhatsApp & Email buttons
   put('contactPicker',PICKER_LIST.map(p=>`<button type="button" class="svc-pill ${p===svcName?'on':''}" data-pick-pill="${esc(p)}">${esc(p)}</button>`).join('')+(PICKER_LIST.includes(svcName)?'':`<button type="button" class="svc-pill on" data-pick-pill="${esc(svcName)}">${esc(svcName)}</button>`));
-  const prev=$('#msgPreviewText');if(prev)prev.textContent=msg;
   const cWa=$('#contactWaBtn'),cWaSub=$('#contactWaSub'),cMail=$('#contactMailBtn');
   if(cWa)cWa.href=waHref;
   if(cWaSub)cWaSub.textContent=`Send "${svcName}" enquiry on WhatsApp`;
   if(cMail)cMail.href=mailHref;
 
-  if(opts.scrollToContact){
-    document.getElementById('contact')?.scrollIntoView({behavior:'smooth'});
-  }
+  try{localStorage.setItem('ms_selected_svc',svcName);}catch(_){}
+  if(opts.scrollToContact)document.getElementById('contact')?.scrollIntoView({behavior:'smooth'});
 }
 
-document.getElementById('cardPills').addEventListener('click',e=>{
-  const b=e.target.closest('button[data-svc]');
-  if(!b)return;
-  selectedBizNote='';
-  selectService(b.dataset.svc);
-});
 document.getElementById('plans').addEventListener('click',e=>{
   const btn=e.target.closest('[data-pick]');
   const card=e.target.closest('.plan[data-svc]');
-  if(btn){
-    e.preventDefault();
-    selectedBizNote='';
-    selectService(btn.dataset.pick,{scrollToContact:true});
-  }else if(card){
-    selectedBizNote='';
-    selectService(card.dataset.svc);
-  }
+  if(btn){e.preventDefault();selectedBizNote='';selectService(btn.dataset.pick,{scrollToContact:true});}
+  else if(card){selectedBizNote='';selectService(card.dataset.svc);}
 });
 document.getElementById('contactPicker').addEventListener('click',e=>{
   const p=e.target.closest('[data-pick-pill]');
   if(p){selectedBizNote='';selectService(p.dataset.pickPill);}
 });
 
-/* Apps & Interactive Demos */
 const APPS={
   menu:{tab:'Digital Menu',svc:'Digital Menu',icon:'utensils',name:'Chai & Co. Café',tag:'Veg café · Indore',color:'#D9480F',
     title:'QR Digital Menu with WhatsApp Orders',lead:'Put a QR on every table. Customers browse the menu, pick items, and the order lands straight on your WhatsApp.',
-    who:'Restaurants, cafés, tiffin services, bakeries',feats:['Clean menu with categories','Cart and total calculated for you','Order message ready for WhatsApp','Change prices or items in a minute']},
+    who:'Restaurants, cafés, tiffin services, bakeries',feats:['Clean menu with categories','Cart and total calculated for you','Order sent straight to your WhatsApp','Change prices or items in a minute']},
   book:{tab:'Booking',svc:'Appointment Booking',icon:'calendar',name:'Glow Salon',tag:'Unisex salon · Pune',color:'#0F766E',
     title:'Appointment Booking Page',lead:'Customers pick a service, a day and a time slot. The booking reaches you on WhatsApp, with no back and forth on calls.',
     who:'Salons, clinics, tutors, gyms, spas',feats:['Service and price list','Day and time slot picker','Booked slots cannot be chosen twice','Booking details sent to your WhatsApp']},
@@ -1328,7 +890,7 @@ function makePdf(){
     doc.setFillColor(...ink);doc.rect(0,0,148,38,'F');doc.setFillColor(...gold);doc.rect(0,38,148,1.6,'F');
     doc.setTextColor(243,239,231);doc.setFont('times','bold');doc.setFontSize(21);doc.text(nm(),12,18);
     doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(...gold);doc.text('TAX INVOICE',12,26);
-    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(200,200,200);doc.text(R.bill.no()+'   |   '+date,12,32);
+    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(200,200,200);doc.text(R.bill.no()+' | '+date,12,32);
     let y=54;doc.setTextColor(...ink);doc.setFont('helvetica','bold');doc.setFontSize(8.5);
     doc.text('ITEM',12,y);doc.text('QTY',84,y,{align:'right'});doc.text('RATE',108,y,{align:'right'});doc.text('AMOUNT',136,y,{align:'right'});
     doc.setDrawColor(...gold);doc.setLineWidth(.5);doc.line(12,y+2.5,136,y+2.5);
@@ -1364,18 +926,14 @@ function renderSwatches(){put('swatches',`<button class="sw orig" aria-label="Or
 
 $('#tabs').addEventListener('click',e=>{
   const t=e.target.closest('.tab');if(!t||t.dataset.k===cur)return;
-  cur=t.dataset.k;
-  selectedBizNote=names[cur]||'';
-  selectService(APPS[cur].svc);
-  renderTabs();renderInfo();render({swap:true});
+  cur=t.dataset.k;selectedBizNote=names[cur]||'';
+  selectService(APPS[cur].svc);renderTabs();renderInfo();render({swap:true});
 });
 $('#swatches').addEventListener('click',e=>{const t=e.target.closest('.sw');if(!t)return;override=t.dataset.c||null;renderSwatches();render()});
 $('#bn').addEventListener('input',e=>{
   const v=e.target.value;
   if(v.trim()){names[cur]=v;selectedBizNote=v.trim();}else{delete names[cur];selectedBizNote='';}
-  selectService(APPS[cur].svc);
-  renderInfo();
-  render();
+  selectService(APPS[cur].svc);renderInfo();render();
 });
 
 const act={
@@ -1401,24 +959,20 @@ const act={
 scr.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(t&&act[t.dataset.act])act[t.dataset.act](t.dataset.v)});
 scr.addEventListener('input',e=>{if(e.target.id==='bk-name')S.book.name=e.target.value});
 
-renderTabs();renderInfo();renderSwatches();render();selectService('Menu or Booking');
+let initSvc='Menu or Booking';
+try{const prev=localStorage.getItem('ms_selected_svc');if(prev)initSvc=prev;}catch(_){}
+renderTabs();renderInfo();renderSwatches();render();selectService(initSvc);
 
 /* Smooth 60fps 3D Scroll Reveal (GPU transform + opacity only) */
 (function(){
   const els=document.querySelectorAll('.rv');
-  if(!('IntersectionObserver' in window)){return;}
+  if(!('IntersectionObserver' in window))return;
   const io=new IntersectionObserver(es=>{
-    es.forEach(e=>{
-      if(e.isIntersecting){
-        e.target.classList.add('rv-in');
-        io.unobserve(e.target);
-      }
-    });
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target);}});
   },{threshold:0.08,rootMargin:'0px 0px -24px 0px'});
   els.forEach(el=>{
     if(el.getBoundingClientRect().top>window.innerHeight*0.92){
-      el.classList.add('rv-pre');
-      io.observe(el);
+      el.classList.add('rv-pre');io.observe(el);
     }
   });
 })();
